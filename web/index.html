@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compresor de archivos — Atención Ciudadana</title>
+  <link rel="icon" type="image/png" href="assets/brand/msf-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title">Compresor de archivos</h1>
+        <p class="welcome">
+          Las plataformas municipales rechazan archivos de más de 1 MB.
+          Subí hasta 5, comprimilos acá y descargá el resultado para el trámite.
+          Todo se procesa en tu navegador: ningún archivo sale de tu computadora.
+        </p>
+      </div>
+      <img class="hero-mark" src="assets/icons/compress.png" alt="" aria-hidden="true">
+    </header>
+
+    <section class="wizard-card" id="wizard-card" aria-live="polite">
+      <div class="wizard-top">
+        <div class="wizard-title-row">
+          <h2 class="wizard-title" id="step-title">Subí los archivos</h2>
+          <p class="wizard-help" id="step-help">Hasta 5 · PDF o imágenes</p>
+        </div>
+        <div class="wizard-dots" id="step-dots" aria-hidden="true">
+          <span class="current"></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div id="alerts" class="alerts" role="alert" hidden></div>
+
+      <div class="wizard-body" id="wizard-body">
+        <div class="col-main" id="col-main">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input
+              id="file-input"
+              type="file"
+              multiple
+              accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff"
+            >
+            <span class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </span>
+            <span class="dropzone-text">
+              <strong>Arrastrá tus archivos acá</strong>
+              <span>o hacé clic para elegir desde tu computadora (PDF, JPG, PNG, WEBP, BMP, GIF)</span>
+            </span>
+            <span class="btn btn-secondary btn-compact">Elegir archivos</span>
+          </label>
+
+          <ul id="file-list" class="file-list" hidden></ul>
+
+          <div id="list-actions" class="list-actions" hidden>
+            <button type="button" id="btn-clear-all" class="btn btn-ghost">Quitar todos</button>
+          </div>
+
+          <div id="progress-box" class="progress-box" hidden>
+            <div class="progress-bar-track">
+              <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+            <p id="progress-text" class="progress-text">Comprimiendo…</p>
+          </div>
+
+          <div id="result-box" class="result-box" hidden>
+            <div class="metrics-line" id="metrics-line"></div>
+            <p id="result-note" class="result-note"></p>
+          </div>
+        </div>
+
+        <aside class="col-action" id="col-action" hidden>
+          <button type="button" id="btn-compress" class="btn btn-primary btn-full">Comprimir</button>
+          <a id="btn-download" class="btn btn-primary btn-full" hidden download>Descargar</a>
+          <button type="button" id="btn-restart" class="btn btn-secondary btn-full" hidden>Empezar de nuevo</button>
+        </aside>
+      </div>
+    </section>
+
+    <details class="explainer" id="explainer">
+      <summary>¿Para qué sirve este compresor?</summary>
+      <div class="explainer-body">
+        <div class="explainer-grid">
+          <div class="explainer-item">
+            <strong>1. Subís hasta 5 archivos</strong>
+            <p>Podés cargar una foto, un PDF o mezclar varios comprobantes juntos (por ejemplo, frente y dorso del DNI + una nota).</p>
+          </div>
+          <div class="explainer-item">
+            <strong>2. Se ajustan a menos de 1 MB</strong>
+            <p>Si subís más de un archivo, se unen automáticamente en un único PDF ordenado. Si supera 1 MB, se optimiza la resolución para que entre sin trabar el trámite.</p>
+          </div>
+          <div class="explainer-item">
+            <strong>3. Privacidad y disponibilidad total</strong>
+            <p>La compresión ocurre directamente en tu navegador: no se suben documentos a servidores externos y funciona siempre, sin tiempos de espera ni hibernación.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="footer-bar"></div>
+    <footer class="footer">
+      <img src="assets/brand/msf-horizontal.png" alt="Municipalidad de Santa Fe" class="footer-logo">
+      <div class="footer-credits">
+        <div>© 2026 Atención Ciudadana de la Municipalidad de Santa Fe. Todos los derechos reservados.</div>
+        <div class="renzo">Desarrollado y mantenido por Renzo.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+*.py
+requirements.txt
+runtime.txt
+.python-version
+Dockerfile
+docker-compose.yml
+.dockerignore
+.streamlit
+.github
+tests
+scripts
+*.bat
+*.ps1
+render.yaml
+DOCKER.md
+README.md

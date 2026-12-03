@@ -18,95 +18,129 @@
       <div class="hero-copy">
         <h1 class="hero-title">Compresor de archivos</h1>
         <p class="welcome">
-          Las plataformas municipales rechazan archivos de más de 1 MB.
-          Subí hasta 5, comprimilos acá y descargá el resultado para el trámite.
-          Todo se procesa en tu navegador: ningún archivo sale de tu computadora.
+          Ajustá tus PDF o imágenes a menos de 1 MB. Todo se procesa en tu navegador.
         </p>
       </div>
       <img class="hero-mark" src="assets/icons/compress.png" alt="" aria-hidden="true">
     </header>
 
     <section class="wizard-card" id="wizard-card" aria-live="polite">
-      <div class="wizard-top">
-        <div class="wizard-title-row">
-          <h2 class="wizard-title" id="step-title">Subí los archivos</h2>
-          <p class="wizard-help" id="step-help">Hasta 5 · PDF o imágenes</p>
-        </div>
-        <div class="wizard-dots" id="step-dots" aria-hidden="true">
-          <span class="current"></span>
-          <span></span>
-          <span></span>
-        </div>
+      <nav class="stepper" id="stepper" aria-label="Pasos del compresor">
+        <button type="button" class="step-pill current" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Archivos</span>
+        </button>
+        <span class="step-line" aria-hidden="true"></span>
+        <button type="button" class="step-pill" data-step="2" disabled>
+          <span class="step-num">2</span>
+          <span class="step-label">Comprimir</span>
+        </button>
+        <span class="step-line" aria-hidden="true"></span>
+        <button type="button" class="step-pill locked" data-step="3" aria-disabled="true" title="Comprimí primero para habilitar la descarga">
+          <span class="step-num">3</span>
+          <span class="step-label">Descargar</span>
+        </button>
+      </nav>
+
+      <div class="wizard-head">
+        <h2 class="wizard-title" id="step-title">Subí los archivos</h2>
+        <p class="wizard-status" id="step-status">Hasta 5 archivos · PDF o imágenes (máx. 80 MB c/u)</p>
       </div>
 
       <div id="alerts" class="alerts" role="alert" hidden></div>
 
-      <div class="wizard-body" id="wizard-body">
-        <div class="col-main" id="col-main">
-          <label class="dropzone" id="dropzone" for="file-input">
-            <input
-              id="file-input"
-              type="file"
-              multiple
-              accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff"
-            >
-            <span class="dropzone-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-            </span>
-            <span class="dropzone-text">
-              <strong>Arrastrá tus archivos acá</strong>
-              <span>o hacé clic para elegir desde tu computadora (PDF, JPG, PNG, WEBP, BMP, GIF)</span>
-            </span>
-            <span class="btn btn-secondary btn-compact">Elegir archivos</span>
-          </label>
+      <!-- Paso 1 y 2: carga, orden y compresión -->
+      <div id="panel-work" class="wizard-panel">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input
+            id="file-input"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff"
+          >
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </span>
+          <span class="dropzone-text">
+            <strong>Arrastrá tus archivos o hacé clic para elegir</strong>
+            <span>PDF, JPG, PNG, WEBP, BMP o GIF</span>
+          </span>
+          <span class="btn btn-secondary btn-compact">Elegir archivos</span>
+        </label>
 
-          <ul id="file-list" class="file-list" hidden></ul>
+        <ul id="file-list" class="file-list" hidden></ul>
 
-          <div id="list-actions" class="list-actions" hidden>
-            <button type="button" id="btn-clear-all" class="btn btn-ghost">Quitar todos</button>
+        <div id="progress-box" class="progress-box" hidden>
+          <div class="progress-head">
+            <span id="progress-text" class="progress-text">Preparando…</span>
+            <span id="progress-pct" class="progress-pct">0%</span>
           </div>
-
-          <div id="progress-box" class="progress-box" hidden>
-            <div class="progress-bar-track">
-              <div id="progress-bar-fill" class="progress-bar-fill"></div>
-            </div>
-            <p id="progress-text" class="progress-text">Comprimiendo…</p>
-          </div>
-
-          <div id="result-box" class="result-box" hidden>
-            <div class="metrics-line" id="metrics-line"></div>
-            <p id="result-note" class="result-note"></p>
+          <div class="progress-bar-track">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
           </div>
         </div>
 
-        <aside class="col-action" id="col-action" hidden>
-          <button type="button" id="btn-compress" class="btn btn-primary btn-full">Comprimir</button>
-          <a id="btn-download" class="btn btn-primary btn-full" hidden download>Descargar</a>
-          <button type="button" id="btn-restart" class="btn btn-secondary btn-full" hidden>Empezar de nuevo</button>
-        </aside>
+        <div id="work-actions" class="wizard-actions" hidden>
+          <button type="button" id="btn-clear-all" class="btn btn-ghost">Quitar todos</button>
+          <div class="actions-right">
+            <button type="button" id="btn-download-locked" class="btn btn-locked" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Descargar
+            </button>
+            <button type="button" id="btn-compress" class="btn btn-primary">Comprimir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: resultado y descarga habilitada -->
+      <div id="panel-result" class="wizard-panel" hidden>
+        <div class="result-banner">
+          <span class="result-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path class="check-path" d="M8 12.5l2.8 2.8L16.5 9.5"></path>
+            </svg>
+          </span>
+          <div class="result-summary">
+            <strong id="result-filename">archivo_comprimido.pdf</strong>
+            <span id="result-note">Listo para descargar.</span>
+          </div>
+          <span id="result-badge" class="result-badge"></span>
+        </div>
+
+        <div class="metrics-row" id="metrics-line"></div>
+
+        <div class="wizard-actions">
+          <button type="button" id="btn-back" class="btn btn-ghost">Volver a editar</button>
+          <div class="actions-right">
+            <button type="button" id="btn-restart" class="btn btn-secondary">Comprimir otro</button>
+            <a id="btn-download" class="btn btn-primary" download>Descargar archivo</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <details class="explainer" id="explainer">
-      <summary>¿Para qué sirve este compresor?</summary>
-      <div class="explainer-body">
-        <div class="explainer-grid">
-          <div class="explainer-item">
-            <strong>1. Subís hasta 5 archivos</strong>
-            <p>Podés cargar una foto, un PDF o mezclar varios comprobantes juntos (por ejemplo, frente y dorso del DNI + una nota).</p>
-          </div>
-          <div class="explainer-item">
-            <strong>2. Se ajustan a menos de 1 MB</strong>
-            <p>Si subís más de un archivo, se unen automáticamente en un único PDF ordenado. Si supera 1 MB, se optimiza la resolución para que entre sin trabar el trámite.</p>
-          </div>
-          <div class="explainer-item">
-            <strong>3. Privacidad y disponibilidad total</strong>
-            <p>La compresión ocurre directamente en tu navegador: no se suben documentos a servidores externos y funciona siempre, sin tiempos de espera ni hibernación.</p>
-          </div>
+      <summary>Cómo funciona</summary>
+      <div class="explainer-grid">
+        <div class="explainer-item">
+          <strong>1. Subís hasta 5 archivos</strong>
+          <p>Imágenes o PDFs, en el orden en que quieras unirlos.</p>
+        </div>
+        <div class="explainer-item">
+          <strong>2. Comprimís a menos de 1 MB</strong>
+          <p>Si subís varios archivos, se combinan en un único PDF optimizado.</p>
+        </div>
+        <div class="explainer-item">
+          <strong>3. Descargás en el acto</strong>
+          <p>Todo ocurre localmente en tu navegador, sin subir datos afuera.</p>
         </div>
       </div>
     </details>

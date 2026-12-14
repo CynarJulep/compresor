@@ -9,6 +9,35 @@ import {
   supportedExtension,
 } from "./compressor.js";
 
+const COMPRESOR_RPC_URL =
+  "https://nylgilarbuodzidxrtmg.supabase.co/rest/v1/rpc/registrar_compresion";
+const COMPRESOR_RPC_KEY = "sb_publishable_cSYsWofNQ9zFzhVWSLCwvw_TbsGzqv_";
+
+function registrarCompresionAnonima(files, result) {
+  try {
+    const bytesOriginales = (files || []).reduce((acc, f) => acc + (Number(f?.size) || 0), 0);
+    const bytesResultado = Number(result?.data?.byteLength ?? result?.data?.length ?? 0);
+    const ext = String(result?.filename || "").toLowerCase();
+    const tipoSalida = ext.endsWith(".pdf") ? "pdf" : ext ? "imagen" : "otro";
+    fetch(COMPRESOR_RPC_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "Content-Type": "application/json",
+        apikey: COMPRESOR_RPC_KEY,
+      },
+      body: JSON.stringify({
+        p_cantidad_archivos: Math.max(1, Math.min(50, files?.length || 1)),
+        p_bytes_originales: Math.max(0, Math.round(bytesOriginales)),
+        p_bytes_resultado: Math.max(0, Math.round(bytesResultado)),
+        p_tipo_salida: tipoSalida,
+      }),
+    }).catch(() => {});
+  } catch {
+    // No interrumpir la descarga si el ping falla o está bloqueado.
+  }
+}
+
 const state = {
   files: [],
   processing: false,
@@ -398,6 +427,7 @@ els.btnCompress.addEventListener("click", async () => {
     revokeDownload();
     state.downloadUrl = URL.createObjectURL(new Blob([result.data], { type: mime }));
     state.result = result;
+    registrarCompresionAnonima(state.files, result);
   } catch (err) {
     state.result = null;
     state.alert =
